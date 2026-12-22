@@ -282,3 +282,18 @@ nav a svg{display:none}
  .announcements button,.ticker div[aria-hidden=true]{display:none}
  .ticker div{min-width:100vw}
 }
+
+footer#contact{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:start;gap:28px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.footer-links{display:grid;gap:12px;font-size:15px;line-height:1.4}
+.footer-links strong{font-size:16px;margin-bottom:4px}
+.footer-links a{width:fit-content;color:#f4f3df}
+.footer-links a:hover{color:#f1cd89}
+footer#contact>small{grid-column:1/-1;padding-top:20px;border-top:1px solid #fff3;color:#e5eadb}
+@media(max-width:740px){
+ footer#contact{grid-template-columns:1fr 1fr;gap:24px 14px}
+ footer#contact>div:first-child{grid-column:1/-1}
+ footer#contact .socials{margin-top:14px}
+ .footer-links{font-size:14px}
+ .footer-links a{padding:4px 0}
+}
+@media(max-width:360px){footer#contact{grid-template-columns:1fr}}

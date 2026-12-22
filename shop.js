@@ -52,7 +52,18 @@ const notices=[
 ]
 const ticker=notices.map(([message,d])=>`<span>${icon(d)}${message}</span>`).join('')
 const banner=`<aside class="announcements" aria-label="Shipping and payments"><div class="ticker">${[0,1,2,3].map(n=>`<div aria-hidden="${n!==0}">${ticker}</div>`).join('')}</div><button aria-label="Pause announcements">${icon('M9 5v14M15 5v14')}</button></aside>`
-document.body.innerHTML=`${banner}<header><a href="index.html">${logo}</a><nav><a href="index.html" class="${product?'':'active'}">Home</a><a href="#shop">Shop</a><a href="#special">Why Thalaivar</a><a href="#uses">How to Use</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav><button class="cart">${bag} Bag <b>0</b></button><button class="menu" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button></header><main>${product?detail:hero}${(product?guide+special+grid:grid+special+guide)+processSection+founder}</main><footer id="contact"><div><h3>Thalaivar Oil</h3>Kanyakumari, Tamil Nadu, India</div><a href="#shop">Shop all packs</a><a href="${store}">Contact the store ↗</a>${socials}<small>© 2026 Thalaivar Oil</small><small>Designed and developed by <a href="https://muralisugumar.com/" rel="noopener" target="_blank"><strong>Murali Sugumar</strong></a></small></footer><dialog aria-label="Shopping bag"></dialog>`
+document.body.innerHTML=`${banner}<header><a href="index.html">${logo}</a><nav><a href="index.html" class="${product?'':'active'}">Home</a><a href="#shop">Shop</a><a href="#special">Why Thalaivar</a><a href="#uses">How to Use</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav><button class="cart">${bag} Bag <b>0</b></button><button class="menu" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button></header><main>${product?detail:hero}${(product?guide+special+grid:grid+special+guide)+processSection+founder}</main><footer id="contact">
+ <div><h3>Thalaivar Oil</h3>Kanyakumari, Tamil Nadu, India${socials}</div>
+ <div class="footer-links"><strong>Customer care</strong><a href="#shop">Shop all packs</a><a href="${store}">Contact the store ↗</a></div>
+ <div class="footer-links policies"><strong>Store policies</strong>
+  <a href="#">Shipping &amp; Delivery</a>
+  <a href="#">Returns &amp; Refunds</a>
+  <a href="#">Cancellation Policy</a>
+  <a href="#">Privacy Policy</a>
+  <a href="#">Terms &amp; Conditions</a>
+ </div>
+ <small>© 2026 Thalaivar Oil</small>
+</footer><dialog aria-label="Shopping bag"></dialog>`
 const $=s=>document.querySelector(s),modal=$('dialog')
 let counts=[0,0,0,0],qty=1
 try{let a=JSON.parse(localStorage.thalaivar);if(Array.isArray(a)&&a.length===4&&a.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99))counts=a}catch{}
@@ -65,6 +76,7 @@ function refresh(){
 refresh()
 document.onclick=e=>{
  const b=e.target.closest('button,a');if(!b)return
+ if(b.matches('.policies a[href="#"]')){e.preventDefault();return}
  const {step,index,add,remove}=b.dataset
  if(b.matches('.menu')){ sheet.open?closeNavigation():openNavigation(); return }
  if(b.matches('nav a') && sheet.open) closeNavigation()
