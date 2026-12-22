@@ -53,14 +53,13 @@ const notices=[
 const ticker=notices.map(([message,d])=>`<span>${icon(d)}${message}</span>`).join('')
 const banner=`<aside class="announcements" aria-label="Shipping and payments"><div class="ticker">${[0,1,2,3].map(n=>`<div aria-hidden="${n!==0}">${ticker}</div>`).join('')}</div><button aria-label="Pause announcements">${icon('M9 5v14M15 5v14')}</button></aside>`
 const phone=`<a class="phone" href="tel:+917538801014">${icon('M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-4 2Q5 18 3 7Q2 3 5 3Z')} +91 75388 01014</a>`
-const area=encodeURIComponent('Kuzhicode, Kanyakumari, Tamil Nadu 629167, India')
 const contact=`<section id="contact" aria-labelledby="contact-heading">
  <div><div class="label">Contact us</div><h2 id="contact-heading">Thalaivar <em>Oil</em></h2>
  <address>Thalaivar Coconut Oil Manufacturing Company<br>14/9/1, Thankappan, Ariyanai Store,<br>Piraithangivilai, Kuzhicode,<br>Kanyakumari, Tamil Nadu 629167, India</address>
  ${phone}
- <p>The map shows the Kuzhicode area. Please call before visiting for exact directions.</p>
- <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=${area}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
- <iframe title="Google Maps showing Kuzhicode, Kanyakumari district" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps?q=${area}&amp;z=14&amp;output=embed" allowfullscreen></iframe>
+ <br>
+ <a class="link" href="https://www.google.com/maps?cid=11838644924675931122" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+ <iframe title="Thalaivar Coconut Oil Manufacturing Company on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4380.258369972097!2d77.2633883026245!3d8.262732505394142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04ff9bfcd15af3%3A0xa44b50d5cd4a3bf2!2sTHALAIVAR%20COCONUT%20OIL%20MANUFACTURING%20COMPANY!5e1!3m2!1sen!2sin!4v1797973229121!5m2!1sen!2sin" allowfullscreen></iframe>
 </section>`
 document.body.innerHTML=`${banner}<header><a href="index.html">${logo}</a><nav><a href="index.html" class="${product?'':'active'}">Home</a><a href="#shop">Shop</a><a href="#special">Why Thalaivar</a><a href="#uses">How to Use</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav><button class="cart">${bag} Bag <b>0</b></button><button class="menu" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button></header><main>${product?detail:hero}${(product?guide+special+grid:grid+special+guide)+processSection+founder+contact}</main><footer id="store-footer">
  <div><h3>Thalaivar Oil</h3>Kanyakumari, Tamil Nadu, India${socials}</div>
